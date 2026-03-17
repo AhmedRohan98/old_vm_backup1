@@ -1,0 +1,26 @@
+{
+"type": "FeatureCollection",
+"name": "OTN_site_ids",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 2, "site_id": "LHR8994", "lat": 31.456142, "long": 74.326006, "keep": 1, "city": "green", "CIty": "LahoreA" }, "geometry": { "type": "Point", "coordinates": [ 74.326006, 31.456142 ] } },
+{ "type": "Feature", "properties": { "id": 19, "site_id": "KHI0033", "lat": 24.83763889, "long": 67.11222222000001, "keep": 1, "city": "green", "CIty": "KarachiA" }, "geometry": { "type": "Point", "coordinates": [ 67.11222222, 24.83763889 ] } },
+{ "type": "Feature", "properties": { "id": 29, "site_id": "PSH0319", "lat": 33.97515, "long": 71.56509, "keep": 1, "city": "green", "CIty": "Peshawar" }, "geometry": { "type": "Point", "coordinates": [ 71.56509, 33.97515 ] } },
+{ "type": "Feature", "properties": { "id": 31, "site_id": "FSD3561", "lat": 31.43824, "long": 73.13995, "keep": 1, "city": "green", "CIty": "Faisalabad" }, "geometry": { "type": "Point", "coordinates": [ 73.13995, 31.43824 ] } },
+{ "type": "Feature", "properties": { "id": 32, "site_id": "HYD5852", "lat": 25.36284, "long": 68.38067, "keep": 0, "city": "red", "CIty": "Hyderabad" }, "geometry": { "type": "Point", "coordinates": [ 68.38067, 25.36284 ] } },
+{ "type": "Feature", "properties": { "id": 37, "site_id": "GUJ3302", "lat": 32.2052, "long": 74.1749, "keep": 0, "city": "red", "CIty": "Gujranwala" }, "geometry": { "type": "Point", "coordinates": [ 74.1749, 32.2052 ] } },
+{ "type": "Feature", "properties": { "id": 39, "site_id": "SKT0315", "lat": 32.4834, "long": 74.516, "keep": 0, "city": "red", "CIty": "Sialkot" }, "geometry": { "type": "Point", "coordinates": [ 74.516, 32.4834 ] } },
+{ "type": "Feature", "properties": { "id": 44, "site_id": "ISB0362", "lat": 33.65353, "long": 73.04432, "keep": 1, "city": "green", "CIty": "IslamabadA" }, "geometry": { "type": "Point", "coordinates": [ 73.04432, 33.65353 ] } },
+{ "type": "Feature", "properties": { "id": 62, "site_id": "RYK0391", "lat": 28.42992, "long": 70.33626, "keep": 0, "city": "red", "CIty": "Rahim Yar Khan" }, "geometry": { "type": "Point", "coordinates": [ 70.33626, 28.42992 ] } },
+{ "type": "Feature", "properties": { "id": 63, "site_id": "LHR0003", "lat": 31.544, "long": 74.322, "keep": 0, "city": "red", "CIty": "LahoreC" }, "geometry": { "type": "Point", "coordinates": [ 74.322, 31.544 ] } },
+{ "type": "Feature", "properties": { "id": 69, "site_id": "QTA0430", "lat": 30.21743, "long": 66.99329, "keep": 0, "city": "red", "CIty": "Quetta" }, "geometry": { "type": "Point", "coordinates": [ 66.99329, 30.21743 ] } },
+{ "type": "Feature", "properties": { "id": 86, "site_id": "SHW0326", "lat": 30.66256, "long": 73.10093, "keep": 0, "city": "red", "CIty": "Sahiwal" }, "geometry": { "type": "Point", "coordinates": [ 73.10093, 30.66256 ] } },
+{ "type": "Feature", "properties": { "id": 91, "site_id": "SUK0795", "lat": 27.71657, "long": 68.8391, "keep": 0, "city": "red", "CIty": "Sukkur" }, "geometry": { "type": "Point", "coordinates": [ 68.8391, 27.71657 ] } },
+{ "type": "Feature", "properties": { "id": 95, "site_id": "MGW003", "lat": null, "long": null, "keep": 0, "city": "red", "CIty": "Bahawalpur" }, "geometry": { "type": "Point", "coordinates": [ 71.730573030973503, 29.379595345132699 ] } },
+{ "type": "Feature", "properties": { "id": 96, "site_id": "SGD3825", "lat": null, "long": null, "keep": 0, "city": "red", "CIty": "Sargodha" }, "geometry": { "type": "Point", "coordinates": [ 72.644715819858803, 32.141215808835398 ] } },
+{ "type": "Feature", "properties": { "id": 100, "site_id": "MGW0001", "lat": null, "long": null, "keep": 0, "city": "red", "CIty": "Mardan" }, "geometry": { "type": "Point", "coordinates": [ 72.032398485250695, 34.196001765486699 ] } },
+{ "type": "Feature", "properties": { "id": 102, "site_id": "RUR3054", "lat": null, "long": null, "keep": 1, "city": "green", "CIty": "LahoreB" }, "geometry": { "type": "Point", "coordinates": [ 74.230605400031706, 31.399231854683499 ] } },
+{ "type": "Feature", "properties": { "id": 105, "site_id": "MSC0001", "lat": null, "long": null, "keep": 1, "city": "green", "CIty": "Multan" }, "geometry": { "type": "Point", "coordinates": [ 71.464925434292596, 30.1931856308933 ] } },
+{ "type": "Feature", "properties": { "id": 110, "site_id": "HWY7863", "lat": null, "long": null, "keep": 0, "city": "green", "CIty": "IslamabadB" }, "geometry": { "type": "Point", "coordinates": [ 72.8708165683544, 33.590496496202498 ] } }
+]
+}

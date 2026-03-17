@@ -1,0 +1,1220 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="/css/leaflet.css" />
+    <link rel="stylesheet" href="/css/leaflet-list-markers.css" />
+    <link rel="stylesheet" href="/js/style.css" />
+    <script src="/js/moment.js"></script>
+    <script src="/js/leaflet.js"></script>
+    <script src="/js/leaflet-list-markers.js"></script>
+    <!-- <script src="jquery-3.6.0.min.js"></script> -->
+    <link rel="stylesheet" href="/js/MarkerCluster.css" />
+    <link rel="stylesheet" href="/js/MarkerCluster.Default.css" />
+    <script src="/js/leaflet.markercluster-src.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>
+
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <!-- <link rel="stylesheet" href="/resources/demos/style.css"> -->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script src="https://cdn.rawgit.com/hayeswise/Leaflet.PointInPolygon/v1.0.0/wise-leaflet-pip.js"></script>
+    <script src="/js/L.KML.js"></script>
+    <title>Live Alarms</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"
+        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/ownScript.js"></script>
+    <style>
+        .dropdown-item.active,
+        .dropdown-item:active {
+            background-color: transparent !important;
+            color: black !important;
+        }
+
+        .dropdown-item:focus,
+        .dropdown-item:hover {
+            background-color: transparent !important;
+        }
+
+        .nav-tabs .nav-item.show .nav-link,
+        .nav-tabs .nav-link.active {
+            border-bottom: 3px solid #df1e26;
+        }
+
+        .nav-tabs {
+            font-size: 16px;
+            border-bottom: 0px !important;
+            color: #495057;
+        }
+
+        .nav-tabs .nav-link:focus,
+        .nav-tabs .nav-link:hover {
+            border-color: #ffffff #ffffff #ffffff;
+            isolation: isolate;
+            color: #495057;
+        }
+
+        .nav-tabs .nav-item.show .nav-link,
+        .nav-tabs .nav-link.active {
+            color: #495057;
+            background-color: #fff;
+            border-color: #ffffff #ffffff #ffffff;
+            border-bottom: 3px solid #df1e26;
+
+        }
+
+        .nav-link {
+            color: #495057;
+        }
+
+        #map {
+            position: absolute;
+        }
+
+        #map3 {
+            position: absolute;
+            height: 90%;
+            width: 100%;
+        }
+
+        .regionBtn {
+            position: absolute;
+            top: 100px;
+            /* right: 20px; */
+            padding: 10px;
+            z-index: 400;
+        }
+
+        .button-one {
+            background: #C6D3E7;
+            /* background color */
+            margin: 5px;
+            color: #000000;
+        }
+
+        .button-two {
+            background: #EAC5BB;
+            color: #fff;
+            margin: 5px;
+            color: #000000;
+        }
+
+        .button-three {
+            background: #CCD7B0;
+            margin: 5px;
+            color: #000000;
+        }
+
+        .button-four {
+            background: #F0E1C2;
+            margin: 5px;
+            color: #000000;
+        }
+
+        .button-five {
+            background: #7F2D25;
+            margin: 5px;
+            color: #fff;
+        }
+
+        .button-one,
+        .button-two,
+        .button-three,
+        .button-four,
+        .button-five {
+            display: inline-block;
+
+            top: 100px;
+            /* right: 20px; */
+            padding: 5px;
+            z-index: 400;
+            border-radius: 10px;
+            /* square corners */
+            padding: 5px 5px;
+            /* space around text */
+            text-transform: uppercase;
+            /* all capital letters */
+            font-size: 13px;
+            font-weight: 400;
+            /*color: #fff; */
+            width: 8%;
+            letter-spacing: .5px;
+            -moz-transition: all 0.2s;
+            -webkit-transition: all 0.2s;
+            transition: all 0.2s;
+        }
+
+        .button-one:hover,
+        .button-two:hover,
+        .button-three:hover,
+        .button-four:hover,
+        .button-five:hover {
+            background: #f4c849;
+        }
+    </style>
+</head>
+
+<body style="display:block">
+    <div class="row" style="padding: 10px 40px 10px 40px;">
+        <div class="logo col-4 mb-2 mt-1">
+            <img heiight="80" width="80" src="/images/logo.svg">
+        </div>
+        <div class="col-4">
+            <ul class="nav nav-tabs" id="myTab" role="tablist" style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        ">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                        type="button" role="tab" aria-controls="home" aria-selected="true">OTN</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                        type="button" role="tab" aria-controls="profile" aria-selected="false">MSTP</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact"
+                        type="button" role="tab" aria-controls="contact" aria-selected="false">IPRAN</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="mpbn-tab" data-bs-toggle="tab" data-bs-target="#mpbn" type="button"
+                        role="tab" aria-controls="home" aria-selected="true">MPBN</button>
+                </li>
+            </ul>
+        </div>
+        <div class="logo col-4 text-right mb-1 mt-1">
+            <div class="">
+                <div class="dropdown">
+                    <img src="/images/user.svg" data-bs-toggle="dropdown" style="
+                    background: #FFD8D8;
+                    padding: 17px;
+                    border-radius: 31px;
+                ">
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" style="border-radius: 24px">
+                            <form style="
+                            margin: 0;
+                        " action="/home" method="post">
+                                <input type="hidden" id="perm" name="permission" placeholder="Email Address"
+                                    value="granted">
+                                <input type="submit" id="index" value="Home" style="
+                            width: 100%;
+                            background: transparent;
+                            border: 0px;
+                            text-align: inherit;
+                        "></input>
+                            </form>
+                        </div>
+
+                        <div class="dropdown-item" style="border-radius: 24px">
+                            <form style="
+                            margin: 0;
+                        " action="/logout" method="post">
+                                <input type="hidden" id="perm" name="permission" placeholder="Email Address"
+                                    value="false">
+                                <img src="/images/logout.svg" data-bs-toggle="dropdown" style="
+                            border-radius: 20px;
+                        ">
+                                <input type="submit" id="index" value="Logout" style="
+                            width: 100%;
+                            background: transparent;
+                            border: 0px;
+                            color: black;
+                            height: 25px;
+                            text-align: inherit;
+                        "></input>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+
+        <div class="tab-content" id="myTabContent">            
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <div id="map"></div>
+
+            </div>
+            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+
+                <div id="map1">
+
+                </div>
+                <div class="row" style="position: absolute; width: 95%; left: 5%;">
+                    <button class="button-five" title="Relevant Title" id="home-btn" href="#">Home</button>
+                    <button class="button-one" title="Relevant Title" id="north-btn" href="#">North</button>
+                    <button class="button-two" title="Relevant Title" id="centA-btn" href="#">Central A</button>
+                    <button class="button-three" title="Relevant Title" id="centB-btn" href="#">Central B</button>
+                    <button class="button-four" title="Relevant Title" id="south-btn" href="#">South</button>
+
+                </div>
+
+
+            </div>
+            <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                <div id="map2"></div>
+                <div class="row" style="position: absolute; width: 95%; left: 5%;">
+                    <button class="button-five" title="Relevant Title" id="home-btn1" href="#">Home</button>
+                    <button class="button-one" title="Relevant Title" id="north-btn1" href="#">North</button>
+                    <button class="button-two" title="Relevant Title" id="centA-btn1" href="#">Central A</button>
+                    <button class="button-three" title="Relevant Title" id="centB-btn1" href="#">Central B</button>
+                    <button class="button-four" title="Relevant Title" id="south-btn1" href="#">South</button>
+
+                </div>
+            </div>
+
+            <div class="tab-pane fade show" id="mpbn" role="tabpanel" aria-labelledby="mpbn-tab">
+                <div id="map3"></div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+
+        setInterval(() => {
+            location.reload();
+        }, 900000);
+
+        $("#home-tab").click(function () {
+            setTimeout(function () {
+                map._onResize();
+            }, 500);
+
+        });
+
+        $("#profile-tab").click(function () {
+            setTimeout(function () {
+                map1._onResize();
+            }, 500);
+
+        });
+        $("#contact-tab").click(function () {
+            setTimeout(function () {
+                map2._onResize();
+            }, 500);
+
+        });
+        $("#mpbn-tab").click(function () {
+            setTimeout(function () {
+                map3._onResize();
+            }, 500);
+
+        });
+        var map = L.map("map", {
+            center: [30.3753, 69.3451],
+            zoom: 5.5,
+            minZoom: 5.5, // Set the minimum zoom level
+            maxBounds: L.latLngBounds([36.77409249464195, 80.88134765625], [23.523700058824144, 57.78808593750001]),
+        });
+        var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var map1 = L.map("map1", {
+            center: [30.3753, 69.3451],
+            zoom: 5.5,
+            minZoom: 5.5, // Set the minimum zoom level
+            maxBounds: L.latLngBounds([36.77409249464195, 80.88134765625], [23.523700058824144, 57.78808593750001]),
+        });
+        var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map1);
+        var map2 = L.map("map2", {
+            center: [30.3753, 69.3451],
+            zoom: 5.5,
+            minZoom: 5.5, // Set the minimum zoom level
+            maxBounds: L.latLngBounds([36.77409249464195, 80.88134765625], [23.523700058824144, 57.78808593750001]),
+        });
+        var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map2);
+
+        var map3 = L.map("map3", {
+            center: [30.3753, 69.3451],
+            zoom: 5.5,
+            minZoom: 5.5, // Set the minimum zoom level
+            maxBounds: L.latLngBounds([36.77409249464195, 80.88134765625], [23.523700058824144, 57.78808593750001]),
+        });
+        var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map3);
+
+
+       
+        var boundries;
+        function newStyle() {
+            return {
+                fillColor: '#ffff',
+                weight: 2,
+                opacity: 1,
+                color: 'white',
+                dashArray: '3',
+                fillOpacity: 0.7
+            };
+        }
+        var iconOptions = {
+
+            iconSize: [40, 40],
+            iconAnchor: [13, 27],
+            popupAnchor: [1, -24],
+            iconUrl: ''
+        }
+
+        var layer1;
+        var layer = {};
+
+        //////// pointer geojson plotting //////////////
+        let xhr1 = new XMLHttpRequest();
+        xhr1.open('GET', './assets/OTN_site_ids.geojson');
+        xhr1.setRequestHeader('Content-Type', 'application/json');
+        xhr1.responseType = 'json';
+        xhr1.onload = function () {
+            if (xhr1.status !== 200) return
+            layer1 = L.geoJSON(xhr1.response, {
+                pointToLayer: function (feature, latlng) {
+                    const MarkerPopup = L.popup().setContent(feature.properties.city);
+                    if (feature.properties.keep) {
+                        iconOptions.iconSize = [30, 30];
+                        iconOptions.iconUrl = 'images/' + feature.properties.city + '.jpeg';
+                        setTimeout(function () {
+                            PlotGeoJsonFile(feature.properties.city);
+                        }, 2000)
+
+                    } else {
+                        iconOptions.iconSize = [30, 30];
+                        iconOptions.iconUrl = 'images/default.png';
+                    }
+                    var smallIcon = new L.Icon(iconOptions);
+                    var customMarker = L.marker(latlng, { icon: smallIcon }).bindPopup(MarkerPopup).on('click', onClick);;
+                    return customMarker;
+                },
+                onEachFeature: function (feature, layer) {
+                    var new_style = newStyle();
+                    if (feature.properties.layer_name)
+                        layer.bindPopup(feature.properties.layer_name + '<br />'
+                            + feature.properties.commission);
+                }, style: function (feature) {
+                    // console.log(feature.properties);                                
+                }
+            }).addTo(map3);
+        };
+        xhr1.send();
+
+        //////////dynamic geojson plotting according to the pointers and keep 1 status //////////////////
+        function PlotGeoJsonFile(city) {
+
+            let xhrG = new XMLHttpRequest();
+            xhrG.open('GET', './assets/' + city + '.geojson');
+            xhrG.setRequestHeader('Content-Type', 'application/json');
+            xhrG.responseType = 'json';
+            xhrG.onload = function () {
+                if (xhrG.status !== 200) return
+                // console.log(xhrG)
+                layer[city] = L.geoJSON(xhrG.response, {
+                    pointToLayer: function (feature, latlng) {
+                        var smallIcon = new L.Icon({
+
+                            iconSize: [27, 27],
+                            iconAnchor: [13, 27],
+                            popupAnchor: [1, -24],
+                            iconUrl: 'Markers_data/2.png'
+                        });
+                        return L.marker(latlng, { icon: smallIcon });
+                    },
+                    onEachFeature: function (feature, layer) {
+                        var new_style = newStyle();
+
+
+                        if (feature.properties.layer_name)
+                            layer.bindPopup(feature.properties.layer_name + '<br />'
+                                + feature.properties.commission);
+
+                    }, style: function (feature) {
+
+                        if (feature.properties.color == 'green') {
+                            return { color: feature.properties.color, weight: 3 };
+                        } else {
+                            return { color: feature.properties.color, weight: 7 };
+                        }
+                    }
+                }).addTo(map3);
+            };
+            xhrG.send();
+        }
+
+
+
+
+        /////////// on map click ///////// 
+        map3.on('click', function (e) {
+            for (let key in layer) {
+                var layerData = layer[key]
+                layerData.addTo(map3)
+
+            }
+        });
+
+        /////////// MPBN Markers / ////////// //  / / / / / //  // 
+        var markersLayerMpbn = new L.LayerGroup();
+        // var markersClust = new L.MarkerClusterGroup(clusterOptions);
+
+        var listMpbn = null;
+        var listMpbn2 = null;
+        var mpbpListLayer;
+        setInterval(function () {
+            var markers = null;
+
+            $.ajax({
+                type: "GET",
+                url: "./Mpbn_markers/h_mpbn_callouts.csv",
+                dataType: "text",
+                success: function (data) {
+                    map3.removeLayer(markersLayerMpbn);
+                    markers = null;
+                    markersLayer = null
+                    markersLayerMpbn = new L.LayerGroup();
+                    markers = csvJSON(data)
+                    for (var i in markers) {
+                        var icon = L.icon({
+                            iconUrl: 'Markers_data/' + markers[i].id + '.png',
+                            title: markers[i].layer_name,
+                            iconSize: [30, 42], // size of the icon                            
+                            iconAnchor: [15, 41], // point of the icon which will correspond to marker's location
+
+                        });
+
+                        var mark = L.marker(L.latLng([markers[i].lat, markers[i].long]), { icon: icon, title: markers[i].layer_name, time: markers[i].alarm_st, id: markers[i].id, length: parseFloat(markers[i]["length km"]).toFixed(2) + " km", com_dt: markers[i].commissioned_at, city: markers[i].city })
+
+
+                        mark.addTo(markersLayerMpbn);
+                        // }
+                    }
+                    if (listMpbn2) {
+                        map3.removeControl(listMpbn2);
+                    }
+                    // listMpbn2 =null;                    
+                    listMpbn2 = new L.Control.ListMarkers({ layer: markersLayerMpbn, itemIcon: null });
+                    // mpbpListLayer = new L.Control.ListMarkers({ layer: markersLayerMpbn, itemIcon: null });
+                    map3.addControl(listMpbn2);
+                }
+            });
+
+        }, 7000)
+
+        ///// on icon click //////////
+        function onClick(e) {
+            if (e.sourceTarget.feature.properties.keep) {
+                mpbpListLayer = listMpbn2;
+                var alarmList = listMpbn2.options.layer._layers;
+
+                mpbpListLayer.options.layer._layers = {};
+                for (let item in alarmList) {
+                    if (alarmList[item].options.city == this.feature.properties.city) {
+                        mpbpListLayer.options.layer._layers[item] = alarmList[item]
+                    }
+                }
+                map3.removeControl(listMpbn2);
+
+                map3.addControl(mpbpListLayer);
+
+                for (let key in layer) {
+                    var layerData = layer[key]
+
+                    if (this.feature.properties.city == key) {
+                        layerData.addTo(map3)
+
+                    } else {
+                        map3.removeLayer(layerData)
+                    }
+                }
+            }
+        }
+
+        /////////// on map click ///////// 
+        map3.on('click', function (e) {
+            for (let key in layer) {
+                var layerData = layer[key]
+                layerData.addTo(map3)
+
+            }
+
+
+        });
+
+
+        var myStyle = {
+            // color:"blue",
+            color: "#0066FF",
+            weight: 0
+        };
+        var myStyle1 = {
+            // color: "#0066FF",
+            color: "red",
+            weight: 0
+        };
+        var myStyle2 = {
+            color: "green",
+            weight: 0
+        };
+        var myStyle3 = {
+            color: "orange",
+            weight: 0
+        };
+
+        //polygons for MSTP
+        var polygon = L.geoJSON(northPolygonData, {
+            style: myStyle
+        });
+        polygon.addTo(map1);
+
+        var polygon1 = L.geoJSON(centralAPolygonData, {
+            style: myStyle1
+        });
+        polygon1.addTo(map1);
+
+        var polygon2 = L.geoJSON(centralBPolygonData, {
+            style: myStyle2
+        });
+        polygon2.addTo(map1);
+
+        var polygon3 = L.geoJSON(southPolygonData, {
+            style: myStyle3
+        });
+        polygon3.addTo(map1);
+
+        //polygons for IPRAN
+        var polygon4 = L.geoJSON(northPolygonData, {
+            style: myStyle
+        });
+
+        polygon4.addTo(map2);
+
+        var polygon5 = L.geoJSON(centralAPolygonData, {
+            style: myStyle1
+        });
+
+        polygon5.addTo(map2);
+
+        var polygon6 = L.geoJSON(centralBPolygonData, {
+            style: myStyle2
+        });
+
+        polygon6.addTo(map2);
+
+        var polygon7 = L.geoJSON(southPolygonData, {
+            style: myStyle3
+        });
+        polygon7.addTo(map2);
+
+        //Polygons for OTN
+        var polygon8 = L.geoJSON(northPolygonData, {
+            style: myStyle
+        });
+        polygon8.addTo(map);
+
+        var polygon9 = L.geoJSON(centralAPolygonData, {
+            style: myStyle1
+        });
+        polygon9.addTo(map);
+
+        var polygon10 = L.geoJSON(centralBPolygonData, {
+            style: myStyle2
+        });
+        polygon10.addTo(map);
+
+        var polygon11 = L.geoJSON(southPolygonData, {
+            style: myStyle3
+        });
+        polygon11.addTo(map);
+
+        var clusterOptions = {
+            disableClusteringAtZoom: 7,
+            spiderfyOnMaxZoom: false,
+        }
+
+        // http://localhost:8080/geoserver/otn_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=otn_geo_data%3Ah_otn_geo_data&bbox=66.39664459228516%2C24.681804656982422%2C74.56147003173828%2C34.24296951293945&width=655&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        var link = "http://10.205.161.61:8080/geoserver/otn_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=otn_geo_data%3Ah_otn_geo_data&bbox=66.39664459228516%2C24.681804656982422%2C74.56147003173828%2C34.24296951293945&width=655&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng"
+        var layers_url = link.split('&')[0].split('?')[0];
+        var layers_type = decodeURIComponent(link.split('&')[3].split('layers=')[1]);
+        var layer_format = decodeURIComponent(link.split('&')[9].split('format=')[1]);
+        var layer_version = decodeURIComponent(link.split('&')[1].split('version=')[1]);
+
+        //MSTP Buttons
+        $('#home-btn').click(function () {
+            map1.setView([30.30670640497382, 69.81811523437501], 5.5);
+        });
+        $('#north-btn').click(function () {
+            var layer = polygon.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map1.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#centA-btn').click(function () {
+
+            var layer = polygon1.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map1.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#centB-btn').click(function () {
+            var layer = polygon2.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map1.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#south-btn').click(function () {
+            var layer = polygon3.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map1.setView([latlng.lat, latlng.lng], 6.5);
+        });
+
+
+        //IPRAN Buttons
+        $('#home-btn1').click(function () {
+            map2.setView([30.30670640497382, 69.81811523437501], 5.5);
+        });
+        $('#north-btn1').click(function () {
+            var layer = polygon.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map2.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#centA-btn1').click(function () {
+
+            var layer = polygon1.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map2.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#centB-btn1').click(function () {
+            var layer = polygon2.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map2.setView([latlng.lat, latlng.lng], 6.5);
+        });
+        $('#south-btn1').click(function () {
+            var layer = polygon3.getLayers()[0];
+
+            // get the bounds of the layer
+            var bounds = layer.getBounds();
+
+            // calculate the center point of the bounds
+            var latlng = bounds.getCenter();
+            map2.setView([latlng.lat, latlng.lng], 6.5);
+        });
+
+        var mywms;
+        mywms = L.tileLayer.wms(layers_url, {
+            layers: layers_type,
+            format: layer_format,
+            transparent: true,
+            // crs: L.CRS.EPSG4326,
+            // bbox: [66.40210723876953,24.681804656982422,73.46432495117188,34.24296951293945],
+            version: '1.1.0',
+            attribution: "Jazz OTN"
+        });
+        mywms.addTo(map);
+
+        var h_mstp_mywms;
+        h_mstp_mywms = L.tileLayer.wms(layers_url, {
+            layers: 'mstp_geo_data:h_mstp_geo_data',
+            format: "image/png",
+            transparent: true,
+            // crs: L.CRS.EPSG4326,
+            // bbox: [66.40210723876953,24.681804656982422,73.46432495117188,34.24296951293945],
+            version: '1.1.0',
+            attribution: "Jazz MSTP"
+        });
+        h_mstp_mywms.addTo(map1);
+
+        var e_mstp_mywms;
+        e_mstp_mywms = L.tileLayer.wms(layers_url, {
+            layers: 'mstp_geo_data:e_mstp_geo_data',
+            format: "image/png",
+            transparent: true,
+            // crs: L.CRS.EPSG4326,
+            // bbox: [66.40210723876953,24.681804656982422,73.46432495117188,34.24296951293945],
+            version: '1.1.0',
+            attribution: "Jazz MSTP"
+        });
+        e_mstp_mywms.addTo(map1);
+
+        var h_ipran_mywms;
+        h_ipran_mywms = L.tileLayer.wms(layers_url, {
+            layers: 'ipran_geo_data:h_ipran_geo_data',
+            format: "image/png",
+            transparent: true,
+            // crs: L.CRS.EPSG4326,
+            // bbox: [66.40210723876953,24.681804656982422,73.46432495117188,34.24296951293945],
+            version: '1.1.0',
+            attribution: "Jazz IPRAN"
+        });
+        h_ipran_mywms.addTo(map2);
+
+
+        //  setInterval(() => {
+        //     mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+        //     e_mstp_mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+        //     h_ipran_mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+        //     // location.reload();
+        // }, 10000);
+
+        // http://localhost:8080/geoserver/otn_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=otn_geo_data%3Ah_otn_site_geo_data&bbox=66.40161895751953%2C24.692529678344727%2C74.5563735961914%2C34.243282318115234&width=655&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const mysiteids = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/otn_geo_data/wms", {
+            layers: 'otn_geo_data:h_otn_site_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz OTN"
+        });
+        mysiteids.addTo(map);
+
+        //MSTP geo data
+        //ERICSSON
+        //http://localhost:8080/geoserver/mstp_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=mstp_geo_data%3Ae_mstp_geo_data&bbox=66.4034652709961%2C24.19151496887207%2C74.39434814453125%2C35.166343688964844&width=559&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const mstplinks1 = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/mstp_geo_data/wms", {
+            layers: 'mstp_geo_data:e_mstp_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz MSTP"
+        });
+        // mstplinks1.addTo(map1);
+
+        //HUAWEI
+        // http://localhost:8080/geoserver/mstp_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=mstp_geo_data%3Ah_mstp_geo_data&bbox=66.83988952636719%2C24.187864303588867%2C75.15023040771484%2C35.9002571105957&width=544&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const mstplinks = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/mstp_geo_data/wms", {
+            layers: 'mstp_geo_data:h_mstp_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz MSTP"
+        });
+        mstplinks.addTo(map1);
+
+        //MSTP site ids
+        // http://localhost:8080/geoserver/mstp_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=mstp_geo_data%3Ae_h_mstp_sites_geo_data&bbox=66.40144348144531%2C24.19457244873047%2C74.59174346923828%2C35.895599365234375&width=537&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const mstpsites = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/mstp_geo_data/wms", {
+            layers: 'mstp_geo_data:e_h_mstp_sites_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz MSTP"
+        });
+        mstpsites.addTo(map1);
+
+
+        //IPRAN geo data
+        //http://localhost:8080/geoserver/ipran_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=ipran_geo_data%3Ah_ipran_geo_data&bbox=66.82557678222656%2C24.528532028198242%2C74.55933380126953%2C35.16816711425781&width=558&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const ipranlinks = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/ipran_geo_data/wms", {
+            layers: 'ipran_geo_data:h_ipran_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz IPRAN"
+        });
+        ipranlinks.addTo(map2);
+
+        //IPRAN site ids
+        //http://localhost:8080/geoserver/ipran_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=ipran_geo_data%3Ah_ipran_sites_geo_data&bbox=66.96526336669922%2C24.55369758605957%2C74.55357360839844%2C35.16514587402344&width=549&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        const ipransites = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/ipran_geo_data/wms", {
+            layers: 'ipran_geo_data:h_ipran_sites_geo_data',
+            format: "image/png",
+            transparent: true,
+            version: '1.1.0',
+            attribution: "Jazz IPRAN"
+        });
+        ipransites.addTo(map2);
+
+        // http://localhost:8080/geoserver/otn_geo_data/wms?service=WMS&version=1.1.0&request=GetMap&layers=otn_geo_data%3Acallout_labels&bbox=65.34302103179773%2C23.602300839820096%2C74.35075187434948%2C34.149256633963745&width=655&height=768&srs=EPSG%3A4326&styles=&format=image%2Fpng
+        // const callouts = L.tileLayer.wms("http://10.205.161.61:8080/geoserver/otn_geo_data/wms", {
+        //     layers: 'otn_geo_data:callout_labels',
+        //     format: "image/png",
+        //     transparent: true,
+        //     version: '1.1.0'
+        // });
+
+        // callouts.addTo(map);
+
+        var markersLayer = new L.LayerGroup();
+        var markersClust = new L.MarkerClusterGroup(clusterOptions);
+
+        var list = null;
+        var list2 = null;
+
+        setInterval(function () {
+            var markers = null;
+            mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+
+            $.ajax({
+                type: "GET",
+                url: "./Markers_data/Markers2.csv",
+                dataType: "text",
+                success: function (data) {
+               //     map.removeLayer(markersLayer);
+                 //   map.removeLayer(markersClust);
+
+                    markers = null;
+                    markersLayer = null
+                    markersClust = new L.MarkerClusterGroup(clusterOptions);
+                    markersLayer = new L.LayerGroup();
+                    markersLayer2 = new L.LayerGroup();
+                    markers = csvJSON(data)
+                    // console.log(markers)
+                    ////////////populate map from cities-italy.js
+                    for (var i in markers) {
+                        var icon = L.icon({
+                            iconUrl: 'Markers_data/' + markers[i].id + '.png',
+                            // shadowUrl: 'leaf-shadow.png',
+                            title: markers[i].layer_name,
+                            iconSize: [30, 42], // size of the icon
+                            // shadowSize: [50, 64], // size of the shadow
+                            iconAnchor: [15, 41], // point of the icon which will correspond to marker's location
+                            // shadowAnchor: [4, 62],  // the same for the shadow
+                            // popupAnchor: [-3, -76] // point from which the popup should open relative to the iconAnchor
+                        });
+
+                        var mark = L.marker(L.latLng([markers[i].lat, markers[i].long]), { icon: icon, title: markers[i].layer_name, time: markers[i].alarm_st, id: markers[i].id, length: parseFloat(markers[i]["length km"]).toFixed(2) + " km", com_dt: markers[i].commissioned_at })
+
+
+                        mark.addTo(markersLayer2);
+                        // }
+                    }
+                    if (list) {
+                        map.removeControl(list);
+                    }
+                    if (list2) {
+                        map.removeControl(list2);
+                    }
+
+
+
+                    markersClust.addLayer(markersLayer);
+                    markersClust.on('clusterclick', function () {
+                        map.addControl(list);
+                    });
+                    map.addLayer(markersClust);
+                    map.addLayer(markersLayer2);
+                    map.on("zoomend", function (e) {
+                        // console.log("ZOOMEND", e.target._zoom); 
+                        if (e.target._zoom < 6) {
+                            map.removeControl(list);
+                        } else {
+                            map.addControl(list);
+                        }
+                    });
+                    //inizialize Leaflet List Markers
+                    list = new L.Control.ListMarkers({ layer: markersClust, itemIcon: null });
+                    list2 = new L.Control.ListMarkers({ layer: markersLayer2, itemIcon: null });
+
+
+                    map.addControl(list2);
+                    // console.log(csvJSON(data));
+                }
+            });
+
+        }, 10000)
+
+
+
+
+        ////OUR TESTING START HERE
+
+        var h_mstp_markersLayer = new L.LayerGroup();
+        var h_mstp_markersLayer1 = new L.LayerGroup();
+        var h_mstp_markersLayer3 = new L.LayerGroup();
+        var h_mstp_markersLayer4 = new L.LayerGroup();
+
+        var h_mstp_markersClust = new L.MarkerClusterGroup(clusterOptions);
+        var h_mstp_markersClust1 = new L.MarkerClusterGroup(clusterOptions);
+        var h_mstp_markersClust3 = new L.MarkerClusterGroup(clusterOptions);
+        var h_mstp_markersClust4 = new L.MarkerClusterGroup(clusterOptions);
+
+
+        var h_mstplist = null;
+        var h_mstplist1 = null;
+        var h_mstplist3 = null;
+        var h_mstplist4 = null;
+
+        var h_mstplist2 = null;
+        setInterval(function () {
+            var h_mstp_markers = null;
+            h_mstp_mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+
+            $.ajax({
+                type: "GET",
+                url: "./Mstp_markers/h_mstp_callouts.csv",
+                dataType: "text",
+                success: function (data) {
+                    map1.removeLayer(h_mstp_markersLayer);
+
+                    map1.removeLayer(h_mstp_markersClust);
+                    h_mstp_markers = null;
+                    h_mstp_markersLayer = null;
+                    h_mstp_markersLayer = new L.LayerGroup();
+                    h_mstp_markersClust = new L.MarkerClusterGroup(clusterOptions);
+
+                    h_mstp_markersLayer1 = null;
+                    h_mstp_markersLayer1 = new L.LayerGroup();
+                    h_mstp_markersClust1 = new L.MarkerClusterGroup(clusterOptions);
+
+
+                    h_mstp_markersLayer3 = null;
+                    h_mstp_markersLayer3 = new L.LayerGroup();
+                    h_mstp_markersClust3 = new L.MarkerClusterGroup(clusterOptions);
+
+
+                    h_mstp_markersLayer4 = null;
+                    h_mstp_markersLayer4 = new L.LayerGroup();
+                    h_mstp_markersClust4 = new L.MarkerClusterGroup(clusterOptions);
+
+                    h_mstp_markersLayer2 = new L.LayerGroup();
+                    h_mstp_markers = csvJSON(data)
+                    ////////////populate map from cities-italy.js
+                    for (var i in h_mstp_markers) {
+                        var icon = L.icon({
+                            iconUrl: 'Mstp_markers/' + h_mstp_markers[i].id + '.png',
+                            // shadowUrl: 'leaf-shadow.png',
+                            title: h_mstp_markers[i].layer_name,
+                            iconSize: [30, 42], // size of the icon
+                            // shadowSize: [50, 64], // size of the shadow
+                            iconAnchor: [15, 41], // point of the icon which will correspond to marker's location
+                            // shadowAnchor: [4, 62],  // the same for the shadow
+                            // popupAnchor: [-3, -76] // point from which the popup should open relative to the iconAnchor
+                        });
+                        var smtp_mark = L.marker(L.latLng([h_mstp_markers[i].lat, h_mstp_markers[i].long]), { icon: icon, title: h_mstp_markers[i].layer_name, time: h_mstp_markers[i].alarm_st, id: h_mstp_markers[i].id, length: parseFloat(h_mstp_markers[i]["length km"]).toFixed(2) + " km", com_dt: h_mstp_markers[i].commissioned_at });
+                        polygon.eachLayer(function (layer) {
+                            // check if the layer contains the latlng
+                            if (layer.getBounds().contains(smtp_mark.getLatLng())) {
+                                // console.log("The layer contains the LatLng object.");
+                                smtp_mark.addTo(h_mstp_markersLayer);
+                            } else {
+                                polygon1.eachLayer(function (layer) {
+                                    // check if the layer contains the latlng
+                                    if (layer.getBounds().contains(smtp_mark.getLatLng())) {
+                                        // console.log("The layer contains the LatLng object.");
+                                        smtp_mark.addTo(h_mstp_markersLayer1);
+                                    } else {
+                                        polygon2.eachLayer(function (layer) {
+                                            // check if the layer contains the latlng
+                                            if (layer.getBounds().contains(smtp_mark.getLatLng())) {
+                                                // console.log("The layer contains the LatLng object.");
+                                                smtp_mark.addTo(h_mstp_markersLayer3);
+                                            } else {
+                                                polygon3.eachLayer(function (layer) {
+                                                    // check if the layer contains the latlng
+                                                    if (layer.getBounds().contains(smtp_mark.getLatLng())) {
+                                                        // console.log("The layer contains the LatLng object.");
+                                                        smtp_mark.addTo(h_mstp_markersLayer4);
+                                                    } else {
+                                                        // console.log("in layer2 check")
+                                                        smtp_mark.addTo(h_mstp_markersLayer2);
+                                                    }
+                                                });
+                                            }
+                                        });
+                                    }
+
+                                });
+                            }
+                        });
+                    }
+                    if (h_mstplist) {
+                        map1.removeControl(h_mstplist);
+                    }
+                    if (h_mstplist1) {
+                        map1.removeControl(h_mstplist1);
+                    }
+                    if (h_mstplist2) {
+                        map1.removeControl(h_mstplist2);
+                    }
+                    if (h_mstplist3) {
+                        map1.removeControl(h_mstplist3);
+                    }
+                    if (h_mstplist4) {
+                        map1.removeControl(h_mstplist4);
+                    }
+
+                    h_mstp_markersClust.addLayer(h_mstp_markersLayer);
+                    h_mstp_markersClust1.addLayer(h_mstp_markersLayer1);
+                    h_mstp_markersClust3.addLayer(h_mstp_markersLayer3);
+                    h_mstp_markersClust4.addLayer(h_mstp_markersLayer4);
+
+
+                    map1.addLayer(h_mstp_markersClust);
+                    map1.addLayer(h_mstp_markersClust1);
+                    map1.addLayer(h_mstp_markersClust3);
+                    map1.addLayer(h_mstp_markersClust4);
+
+                    map1.addLayer(h_mstp_markersLayer2);
+
+                    map1.on("zoomend", function (e) {
+                        if (e.target._zoom < 6) {
+                            map1.removeControl(h_mstplist);
+                            map1.removeControl(h_mstplist1);
+                            map1.addControl(h_mstplist2);
+                            map1.removeControl(h_mstplist3);
+                            map1.removeControl(h_mstplist4);
+                        }
+                    });
+
+                    //inizialize Leaflet List Markers\
+                    h_mstplist2 = new L.Control.ListMarkers({ layer: h_mstp_markersLayer2, itemIcon: null });
+                    h_mstplist = new L.Control.ListMarkers({ layer: h_mstp_markersClust, itemIcon: null });
+                    h_mstplist1 = new L.Control.ListMarkers({ layer: h_mstp_markersClust1, itemIcon: null });
+                    h_mstplist3 = new L.Control.ListMarkers({ layer: h_mstp_markersClust3, itemIcon: null });
+                    h_mstplist4 = new L.Control.ListMarkers({ layer: h_mstp_markersClust4, itemIcon: null });
+
+
+
+                    // h_mstp_markersClust.on('clusterclick', function () {
+
+                    //     map1.addControl(h_mstplist);
+                    // });
+                    // h_mstp_markersClust1.on('clusterclick', function () {
+
+                    //     map1.addControl(h_mstplist1);
+                    // });
+                    // h_mstp_markersClust3.on('clusterclick', function () {
+
+                    //     map1.addControl(h_mstplist3);
+                    // });
+                    // h_mstp_markersClust4.on('clusterclick', function () {
+
+                    //     map1.addControl(h_mstplist4);
+                    // });
+
+
+
+
+                    if (map1.getZoom() > 8) {
+
+                        map1.addControl(h_mstplist);
+                        map1.addControl(h_mstplist1);
+                        map1.addControl(h_mstplist3);
+                        map1.addControl(h_mstplist4);
+                    }
+
+                    map1.addControl(h_mstplist2);
+                }
+            });
+
+        }, 10000)
+        //////OUR TESTING END HERE
+
+
+        ////OUR IPRAN TESTING START HERE
+
+        var h_ipran_markersLayer = new L.LayerGroup();
+        var h_ipranlist = null;
+        setInterval(function () {
+            var h_ipran_markers = null;
+            h_ipran_mywms.setParams({ wmsParameterThatDoesntExist: Date.now() }, false);
+
+            $.ajax({
+                type: "GET",
+                url: "./Ipran_markers/h_ipran_callouts.csv",
+                dataType: "text",
+                success: function (data) {
+                    map2.removeLayer(h_ipran_markersLayer);
+                    h_ipran_markers = null;
+                    h_ipran_markersLayer = new L.LayerGroup();
+                    h_ipran_markers = csvJSON(data)
+                    // console.log(h_ipran_markers)
+                    ////////////populate map from cities-italy.js
+                    for (var i in h_ipran_markers) {
+                        var icon = L.icon({
+                            iconUrl: 'Ipran_markers/' + h_ipran_markers[i].id + '.png',
+                            // shadowUrl: 'leaf-shadow.png',
+                            title: h_ipran_markers[i].layer_name,
+                            iconSize: [30, 42], // size of the icon
+                            // shadowSize: [50, 64], // size of the shadow
+                            iconAnchor: [15, 41], // point of the icon which will correspond to marker's location
+                            // shadowAnchor: [4, 62],  // the same for the shadow
+                            // popupAnchor: [-3, -76] // point from which the popup should open relative to the iconAnchor
+                        });
+                        L.marker(L.latLng([h_ipran_markers[i].lat, h_ipran_markers[i].long]), { icon: icon, title: h_ipran_markers[i].layer_name, time: h_ipran_markers[i].alarm_st, id: h_ipran_markers[i].id, length: parseFloat(h_ipran_markers[i]["length km"]).toFixed(2) + " km", com_dt: h_ipran_markers[i].commissioned_at }).addTo(h_ipran_markersLayer);
+                    }
+                    if (h_ipranlist) {
+                        map2.removeControl(h_ipranlist);
+                    }
+                    map2.addLayer(h_ipran_markersLayer);
+                    //inizialize Leaflet List Markers
+                    h_ipranlist = new L.Control.ListMarkers({ layer: h_ipran_markersLayer, itemIcon: null });
+
+                    map2.addControl(h_ipranlist);
+                    // console.log(csvJSON(data));
+                }
+            });
+
+        }, 10000)
+        //////OUR IPRAN TESTING END HERE
+
+        function csvJSON(csv) {
+
+            var lines = csv.split("\n");
+
+            var result = [];
+
+            // NOTE: If your columns contain commas in their values, you'll need
+            // to deal with those before doing the next step 
+            // (you might convert them to &&& or something, then covert them back later)
+            // jsfiddle showing the issue https://jsfiddle.net/
+            var headers = lines[0].split(",");
+
+            for (var i = 1; i < lines.length; i++) {
+
+                var obj = {};
+                var currentline = (lines[i].split(","));
+
+                for (var j = 0; j < headers.length; j++) {
+                    obj[headers[j].replace('\r', '')] = (currentline[j].replace('\r', ''));
+                }
+
+                result.push(obj);
+
+            }
+
+            //return result; //JavaScript object
+            return (result); //JSON
+        }
+
+    </script>
+</body>
+
+</html>

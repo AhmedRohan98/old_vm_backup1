@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+</head>
+<body style="overflow:hidden">
+  <div class="row" style="margin-top: -3">
+    <div class="logo col-12 text-center mb-2 mt-1">
+        <img src="/images/logo.svg">
+    </div>
+    <div class="heading-lg col-12 text-center mb-4 mt-1">
+      <span>Jazz fiber network map</span>
+  </div>
+    <div class="wrapper offset-1 col-10 offset-sm-2 col-sm-8">
+      <span class="heading-lg">Login</header>
+      <!-- <form action="" method="post">
+        <div class="field email">
+          <div class="input-area">
+            <input type="text" name="email" placeholder="Email Address">
+            <i class="icon fas fa-envelope"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+          </div>
+          <div class="error error-txt">Email can't be blank</div>
+        </div>
+        <div class="field password">
+          <div class="input-area">
+            <input type="password" name="password" placeholder="Password">
+            <i class="icon fas fa-lock"></i>
+            <i class="error error-icon fas fa-exclamation-circle"></i>
+          </div>
+          <div class="error error-txt">Password can't be blank</div>        
+        </div>      
+        <input type="submit" id="submit"  value="submit"></input>  
+      </form>     -->
+      <form action="/login" method="POST">
+        <!-- Creating the parameter Username as type= "text"-->
+        <div class="field email">
+          <div class="input-area">
+            <input type="text" name="email" placeholder="Email">
+            <!-- <i class="icon fas fa-envelope"></i> -->
+            <!-- <i class="error error-icon fas fa-exclamation-circle"></i> -->
+          </div>
+          <!-- <div class="error error-txt">Email can't be blank</div> -->
+        </div>
+        <!-- Creating the parameter Email as type= "text"-->
+        <div class="field password">        
+          <div class="input-area">
+            <input type="password" name="password" placeholder="Password">
+            
+            <!-- <i class="icon fas fa-lock"></i> -->
+            <!-- <i class="error error-icon fas fa-exclamation-circle"></i> -->
+          </div>
+          <!-- <div class="error error-txt">Password can't be blank</div>         -->
+        </div>        
+        <!-- Creating the submit button -->
+        <input type="submit" id="submit"  value="Continue"></input>      
+    </form>
+      
+    </div>
+    <!-- <div class="text-center mt-3 offset-1 col-10 offset-sm-4 col-sm-4">
+      <div class="error error-txt p-3" style="background: #FFD8D8;
+      border-radius: 30px;"><i class="fa fa-ban" style="color:#CD1C23"></i><span>&nbsp;&nbsp;&nbsp;</span></div> 
+    </div> -->
+  </div>
+  
+
+  <!-- <script src="/js/login.js"></script> -->
+
+</body>
+</html>

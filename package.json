@@ -1,0 +1,22 @@
+{
+  "name": "mapping",
+  "version": "1.0.0",
+  "description": "JazzOTN",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "activedirectory": "^0.7.2",
+    "body-parser": "^1.20.0",
+    "ejs": "^3.1.2",
+    "express": "^4.18.1",
+    "node-windows": "^1.0.0-beta.7",
+    "pg": "^8.7.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.3"
+  }
+}
